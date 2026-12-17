@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>International Buyer Discovery & API Outreach Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-content">
+      <div>
+        <h1>International Buyer Discovery & API Outreach Dashboard</h1>
+        <p class="subtitle">Home Decor & Singing Bowls • API Automation + Manual Lead Pipeline</p>
+      </div>
+      <div class="filters">
+        <select id="sourceFilter">
+          <option value="ALL">All Sources</option>
+          <option value="API Discovery">API Discovery</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Google Maps">Google Maps</option>
+          <option value="ImportYeti">ImportYeti</option>
+        </select>
+        <select id="aiFilter">
+          <option value="ALL">All AI Classifications</option>
+          <option value="High-Fit Buyer">Gemini: High-Fit Buyer</option>
+          <option value="Retail Showroom">Gemini: Retail Showroom</option>
+          <option value="Wholesaler">Gemini: Wholesaler</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Pipeline Modules Banner -->
+    <section class="card pipeline-bar">
+      <div class="pipeline-title">
+        <span class="dot"></span> Active API Pipeline Modules:
+      </div>
+      <div class="badges">
+        <span class="badge gray">1. Data Extraction</span>
+        <span class="badge green">2. Email Validation (SMTP/MX)</span>
+        <span class="badge indigo">3. Gemini AI Classification</span>
+        <span class="badge amber">4. Duplicate Guard Active</span>
+        <span class="badge sky">5. Gmail + PDF Pitch</span>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="card">
+        <p class="kpi-label">Extracted Unique Leads</p>
+        <p id="kpiTotal" class="kpi-value">0</p>
+        <p class="kpi-sub green-text">Duplicates automatically blocked</p>
+      </div>
+      <div class="card">
+        <p class="kpi-label">Validated Emails</p>
+        <p id="kpiValid" class="kpi-value green-text">0</p>
+        <p class="kpi-sub">Passed bounce & spam checks</p>
+      </div>
+      <div class="card">
+        <p class="kpi-label">Gemini AI Qualified</p>
+        <p id="kpiAi" class="kpi-value indigo-text">0</p>
+        <p class="kpi-sub">Home Decor & Singing Bowl fit</p>
+      </div>
+      <div class="card">
+        <p class="kpi-label">Gmail + PDF Sent</p>
+        <p id="kpiSent" class="kpi-value amber-text">0</p>
+        <p class="kpi-sub">Catalog PDF attached & logged</p>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-grid">
+      <div class="card chart-large">
+        <h2>Leads by Discovery Method (API vs Manual Research)</h2>
+        <canvas id="sourceChart" height="110"></canvas>
+      </div>
+      <div class="card">
+        <h2>Outreach & Spam-Safe Status</h2>
+        <canvas id="statusChart" height="220"></canvas>
+      </div>
+    </section>
+
+    <!-- Buyer Table -->
+    <section class="card table-card">
+      <div class="table-header">
+        <div>
+          <h2>Buyer Review & Contact History Log</h2>
+          <p class="subtitle-dark">Tracks email validation, Gemini AI category, duplicate check & Gmail PDF outreach</p>
+        </div>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search company, city (e.g. Houston), or role..."
+        />
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Company / Buyer</th>
+              <th>Location & Source</th>
+              <th>Email Status</th>
+              <th>Gemini AI Tag</th>
+              <th>Duplicate Check</th>
+              <th>Gmail Outreach</th>
+            </tr>
+          </thead>
+          <tbody id="leadTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
